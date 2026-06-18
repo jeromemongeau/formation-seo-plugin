@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="{{theme}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- GABARIT DE LECON v2 — l'unite d'enseignement primaire : un artefact durable par noeud enseigne.
+       Remplacer chaque {{placeholder}}. Une lecon = UN noeud, relie a l'etoile polaire.
+       Enregistrer sous ./lessons/<apprenant>/0001-slug.html (numero incremente).
+       Garder les citations web ouvert. Ouvrir : double-clic, ou `start 0001-slug.html` (Windows).
+
+       ORDRE DES BLOCS (issu des retours pedagogiques, ne pas reordonner sans raison) :
+         1. Header           5. La carte du territoire (en relation, REMONTEE)
+         2. Etoile polaire = HOOK concret        6. Le principe + Ce que disent les sources
+         3. Objectif observable                  7. A toi de jouer (<= 15 min)
+         4. Notions prealables                   8. Wrap-up (synthese en miroir de l'objectif)
+                                                 9. Pour aller plus loin + Une question + footer
+
+       THEME : data-theme vaut "light", "dark" ou "auto". {{theme}} = la preference de l'apprenant
+       (cf. ./settings/<apprenant>.json). Le lecteur peut basculer via le bouton (memorise en local). -->
+  <title>{{titre_lecon}} — Module SEO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    /* ---- Palette de marque (Jerome Mongeau) ---- */
+    :root{
+      --teal:#005A5B;      /* Transformative Teal — fonds de marque (kpi, takeaway, th) */
+      --heading:#005A5B;   /* couleur des titres */
+      --amber:#D98324;     /* Amber Insight — accent */
+      --jade:#6B8E7E;      /* Jade Connection — support / texte secondaire */
+      --ink:#3C3836;       /* corps de texte */
+      --canvas:#F0F0EC;    /* fond de page */
+      --soft:#e8e8e1;      /* fond des encarts doux */
+      --panel:rgba(255,255,255,.55); /* fond des panneaux (objectif, preuves, pratique) */
+      --line:#d7d7cf;      /* filets */
+      --myth:#b91c1c;      /* rouge mythe */
+      --myth-bg:#fbf1f0;
+      --ask-bg:#f7ece3; --ask-line:#ecd2b6;
+      --on-brand:#F0F0EC;  /* texte sur fonds de marque — toujours clair */
+    }
+    /* ---- Mode sombre ---- */
+    [data-theme="dark"]{
+      --teal:#0c6f68; --heading:#6fc9bd; --amber:#E8973A; --jade:#94b3a4;
+      --ink:#e8e8e2; --canvas:#11211f; --soft:#18302b; --panel:rgba(255,255,255,.05);
+      --line:#2b3f3a; --myth:#e06a64; --myth-bg:#2a1816; --ask-bg:#241c12; --ask-line:#5a4528;
+    }
+    @media (prefers-color-scheme: dark){
+      :root:not([data-theme="light"]):not([data-theme="dark"]){
+        --teal:#0c6f68; --heading:#6fc9bd; --amber:#E8973A; --jade:#94b3a4;
+        --ink:#e8e8e2; --canvas:#11211f; --soft:#18302b; --panel:rgba(255,255,255,.05);
+        --line:#2b3f3a; --myth:#e06a64; --myth-bg:#2a1816; --ask-bg:#241c12; --ask-line:#5a4528;
+      }
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:"Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      color:var(--ink); background:var(--canvas); line-height:1.65;
+      max-width:780px; margin:0 auto; padding:48px 28px;
+    }
+    h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif; color:var(--heading)}
+    header{border-bottom:3px solid var(--teal); padding-bottom:18px; margin-bottom:26px}
+    .eyebrow{font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--jade); margin:0; font-weight:700}
+    h1{font-size:2.1rem; line-height:1.15; margin:.2em 0 .15em; font-weight:700}
+    .meta{font-size:.85rem; color:var(--jade); margin:0}
+    .hero{display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin:6px 0 0}
+    .hero svg{flex:0 0 auto}
+    /* 2. Etoile polaire = hook concret */
+    .star{background:var(--soft); border-left:4px solid var(--amber);
+      padding:16px 20px; border-radius:0 8px 8px 0; margin:24px 0}
+    .star p{margin:.4em 0}
+    .star .ai{font-size:.85rem; color:var(--jade); font-style:italic; margin-top:.6em}
+    /* 3. Objectif observable */
+    .goal{border:1px solid var(--line); border-left:4px solid var(--teal);
+      background:var(--panel); border-radius:0 8px 8px 0; padding:18px 22px; margin:26px 0}
+    .goal h2{margin-top:0; border:0}
+    h2{font-size:1.35rem; margin-top:38px; border-bottom:1px solid var(--line); padding-bottom:6px}
+    h3{font-size:1.05rem; margin-top:24px; color:var(--ink)}
+    ul,ol{padding-left:1.3em}
+    li{margin:.3em 0}
+    .accent{color:var(--amber); font-weight:700}
+    em.en{font-style:italic}  /* terme technique anglais — uniformise en italique partout */
+    .kpi{background:var(--teal); color:var(--on-brand); border-radius:8px; padding:14px 20px; margin:20px 0; font-size:1.02rem}
+    .kpi b{color:#F2B873}
+    table{border-collapse:collapse; width:100%; margin:18px 0; font-size:.94rem}
+    th,td{border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top}
+    th{background:var(--teal); color:var(--on-brand); font-family:"Lato"; font-weight:700}
+    tbody tr:nth-child(even){background:var(--panel)}
+    /* 6. Blocs epistemiques : la nature de la preuve change la facon de l'enseigner.
+          NE PAS exposer le vocabulaire interne du pipeline (consensus etabli, nb domaines, etc.). */
+    .evidence{border:1px solid var(--line); border-left:4px solid var(--teal);
+      background:var(--panel); border-radius:0 8px 8px 0; padding:14px 18px; margin:14px 0}
+    .evidence.field{border-left-color:var(--jade)}
+    .evidence.myth{border-left-color:var(--myth); background:var(--myth-bg)}
+    .tag{display:inline-block; font-size:.7rem; letter-spacing:.06em; text-transform:uppercase;
+      color:#fff; background:var(--teal); border-radius:999px; padding:2px 10px; margin-bottom:6px; font-weight:700}
+    .evidence.field .tag{background:var(--jade)}
+    .evidence.myth .tag{background:var(--myth)}
+    blockquote{margin:.4em 0 .2em; padding-left:14px; border-left:2px solid var(--line); font-style:italic; font-size:.96rem}
+    .attrib{font-size:.82rem; color:var(--jade); margin:.2em 0 0}
+    .attrib a{color:var(--heading)}
+    /* 7. Pratique courte */
+    .practice{border:1px solid var(--line); border-left:4px solid var(--amber);
+      background:var(--panel); border-radius:0 8px 8px 0; padding:18px 22px; margin:26px 0}
+    .practice h2{margin-top:0; border:0}
+    .timebox{display:inline-block; font-size:.78rem; font-weight:700; letter-spacing:.04em;
+      color:#fff; background:var(--amber); border-radius:999px; padding:3px 12px; margin-left:8px; vertical-align:middle}
+    .checklist{list-style:none; padding-left:0}
+    .checklist li{padding-left:1.7em; position:relative}
+    .checklist li::before{content:"\2610"; position:absolute; left:0; color:var(--jade); font-size:1.1em}
+    /* 8. Wrap-up */
+    .takeaway{background:var(--teal); color:var(--on-brand); border-radius:10px;
+      padding:22px 24px; margin:30px 0; font-size:1.05rem; line-height:1.55}
+    .takeaway strong{color:#F2B873}
+    .takeaway ul{margin:.5em 0 0}
+    /* 9. Pied */
+    .ask{background:var(--ask-bg); border:1px solid var(--ask-line); border-radius:8px; padding:14px 18px; margin-top:28px}
+    .ask strong{color:var(--heading)}
+    .cite a{color:var(--heading)}
+    footer{margin-top:42px; border-top:1px solid var(--line); padding-top:18px; font-size:.88rem; color:var(--jade)}
+    code{background:rgba(0,90,91,.10); padding:.1em .4em; border-radius:4px; font-size:.92em; color:var(--heading)}
+    /* Bouton de bascule de theme (pas d'emoji — libelle texte) */
+    .theme-toggle{position:fixed; top:14px; right:14px; z-index:10; font-family:"Lato",sans-serif;
+      font-size:.78rem; font-weight:700; color:var(--heading); background:var(--panel);
+      border:1px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer}
+    @media print{ body{padding:0; max-width:none} .theme-toggle{display:none}
+      a{color:var(--ink); text-decoration:none} a[href]::after{content:" (" attr(href) ")"; font-size:.8em; color:#666} }
+  </style>
+</head>
+<body>
+  <button id="themeBtn" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Basculer le theme clair/sombre">Theme</button>
+
+  <header>
+    <p class="eyebrow">{{type_noeud}} · Domaine {{domaine}}</p>
+    <div class="hero">
+      <!-- Motif knowledge-graph signature (adapter au noeud). Noeuds teal + 1 noeud ambre = le noeud enseigne. -->
+      <svg width="120" height="92" viewBox="0 0 120 92" aria-hidden="true">
+        <g stroke="#005A5B" stroke-width="1.1" opacity="0.55">
+          <line x1="22" y1="20" x2="58" y2="14"/><line x1="58" y1="14" x2="96" y2="26"/>
+          <line x1="22" y1="20" x2="78" y2="46"/><line x1="58" y1="14" x2="78" y2="46"/>
+          <line x1="96" y1="26" x2="78" y2="46"/><line x1="78" y1="46" x2="50" y2="78"/>
+        </g>
+        <g fill="#005A5B">
+          <circle cx="22" cy="20" r="6"/><circle cx="58" cy="14" r="6"/>
+          <circle cx="96" cy="26" r="6"/><circle cx="50" cy="78" r="6"/>
+        </g>
+        <circle cx="78" cy="46" r="9" fill="#D98324"/>
+      </svg>
+      <div>
+        <h1>{{titre_lecon}}</h1>
+        <p class="meta">Apprenant : {{apprenant}} · {{date}}</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. ETOILE POLAIRE en accroche concrete : un mini-scenario reel + la facette du Web amelioree. -->
+  <div class="star">
+    <p>{{accroche_hook}}</p>
+    <p>C'est l'étoile polaire de ce module : le SEO sert à rendre le Web plus
+    <strong>{{facette_du_web}}</strong>. {{phrase_lien_etoile_polaire}}</p>
+    <p class="ai">Exemple de cours assisté par IA — généré puis adapté à ton niveau au fil de l'échange.</p>
+  </div>
+
+  <!-- 3. OBJECTIF observable : verbes d'action mesurables (eviter "comprendre"/"connaitre"). -->
+  <div class="goal">
+    <h2>Où on veut arriver</h2>
+    <p>Fixons la cible dès maintenant : à la dernière ligne, tu pourras la revérifier point par point.
+    D'ici la fin, tu seras capable de :</p>
+    <ul>
+      <li><strong>{{objectif_verbe_1}}</strong> {{objectif_1}}</li>
+      <li><strong>{{objectif_verbe_2}}</strong> {{objectif_2}}</li>
+      <li><strong>{{objectif_verbe_3}}</strong> {{objectif_3}}</li>
+    </ul>
+  </div>
+
+  <!-- 4. NOTIONS PREALABLES (ex-"requiert") -->
+  <h2>Notions préalables</h2>
+  <p>Rien de bloquant : si l'un te manque, demande-le à Claude au passage.</p>
+  <ul>
+    <li>{{prerequis_1}}</li>
+    <li>{{prerequis_2}}</li>
+    <li>{{prerequis_3}}</li>
+  </ul>
+
+  <!-- 5. EN RELATION AVEC LE RESTE — remontee juste sous les prealables. -->
+  <h2>La carte du territoire : où ça se branche</h2>
+  <p>{{noeud}} n'est pas une île. Situons-le pour que tu voies venir chaque connexion plutôt que de la
+  découvrir en route.</p>
+  <table>
+    <thead><tr><th>Concept voisin</th><th>Le lien</th><th>Sens</th></tr></thead>
+    <tbody>
+      <tr><td><strong>{{voisin_1}}</strong></td><td>{{lien_1}}</td><td><span class="accent">{{relation_1}}</span></td></tr>
+      <tr><td><strong>{{voisin_2}}</strong></td><td>{{lien_2}}</td><td><span class="accent">{{relation_2}}</span></td></tr>
+      <tr><td><strong>{{voisin_3}}</strong></td><td>{{lien_3}}</td><td><span class="accent">{{relation_3}}</span></td></tr>
+    </tbody>
+  </table>
+
+  <!-- 6. LE PRINCIPE (le pourquoi) -->
+  <h2>Le principe</h2>
+  <p>{{explication_du_pourquoi}}</p>
+
+  <!-- Ce que disent les sources : enseigner selon la nature de la preuve.
+       "Google dit" (officiel) ≠ "La communauté observe" (.field) ≠ "Mythe courant" (.myth).
+       Au moins une citation sourcee web ouvert ; jamais une donnee inventee. -->
+  <h2>Ce que disent les sources</h2>
+  <div class="evidence">
+    <span class="tag">Google dit</span>
+    <blockquote>« {{citation_officielle}} »</blockquote>
+    <p class="attrib">— <a href="{{source_officielle_url}}">{{source_officielle_titre}}</a>.</p>
+  </div>
+  <div class="evidence field">
+    <span class="tag">La communauté observe</span>
+    <blockquote>« {{citation_terrain}} »</blockquote>
+    <p class="attrib">— <a href="{{source_terrain_url}}">{{source_terrain_titre}}</a>.</p>
+  </div>
+  <!-- Bloc mythe optionnel : a inclure si le noeud porte un mythe-refute dans la base. -->
+  <div class="evidence myth">
+    <span class="tag">Mythe courant</span>
+    <p><strong>« {{mythe}} »</strong> {{rectification_mythe}}</p>
+    <p class="attrib">— <a href="{{source_mythe_url}}">{{source_mythe_titre}}</a>.</p>
+  </div>
+
+  <!-- 7. PRATIQUE courte (<= 15 min) avec critere de reussite. -->
+  <div class="practice">
+    <h2>À toi de jouer <span class="timebox">{{duree}}</span></h2>
+    <p>{{consigne_de_pratique}}</p>
+    <p class="meta">Critère de réussite : {{critere}}</p>
+  </div>
+
+  <!-- 8. WRAP-UP : reprend l'objectif du debut, point par point. -->
+  <div class="takeaway">
+    <strong>On a bouclé la boucle.</strong> Reprends l'objectif du début — tu sais maintenant :
+    <ul>
+      <li>{{synthese_1}}</li>
+      <li>{{synthese_2}}</li>
+      <li>{{synthese_3}}</li>
+    </ul>
+  </div>
+
+  <!-- 9. POUR ALLER PLUS LOIN + invite + footer -->
+  <h2>Pour aller plus loin</h2>
+  <ul class="cite">
+    <li><a href="{{lien_source_1}}">{{titre_source_1}}</a></li>
+    <li><a href="{{lien_source_2}}">{{titre_source_2}}</a></li>
+  </ul>
+
+  <div class="ask">
+    <strong>Une question, un doute, un « ouais mais dans mon cas… » ?</strong> C'est exactement pour
+    ça que Claude est là — demande-lui d'expliquer autrement, de te donner un autre exemple sur
+    <em>ton</em> secteur, ou de t'interroger. Les jugements délicats se valident avec ton consultant.
+    Pour la pratique réelle, va voir une communauté.
+  </div>
+
+  <footer>
+    Module SEO · nœud <code>{{slug_noeud}}</code> · pour réviser : demande à Claude le glossaire et la carte du domaine.
+  </footer>
+
+  <script>
+    (function(){
+      var root=document.documentElement, btn;
+      var saved=null; try{ saved=localStorage.getItem('lesson-theme'); }catch(e){}
+      var attr=root.getAttribute('data-theme');
+      var theme = saved
+        || (attr==='light'||attr==='dark' ? attr
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light'));
+      root.setAttribute('data-theme', theme);
+      function label(){ btn.textContent = root.getAttribute('data-theme')==='dark' ? 'Mode clair' : 'Mode sombre'; }
+      window.toggleTheme=function(){
+        var next = root.getAttribute('data-theme')==='dark' ? 'light':'dark';
+        root.setAttribute('data-theme', next);
+        try{ localStorage.setItem('lesson-theme', next); }catch(e){}
+        label();
+      };
+      document.addEventListener('DOMContentLoaded', function(){ btn=document.getElementById('themeBtn'); label(); });
+    })();
+  </script>
+</body>
+</html>

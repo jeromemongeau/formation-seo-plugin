@@ -1,0 +1,11 @@
+{
+  "name": "formation-seo",
+  "description": "Onboarding et formation continue en SEO pour les employés d'agences de marketing web. Bundle le tuteur je-seo-onboarding (graphe curriculum + base de connaissance embarquée, autosuffisant).",
+  "version": "0.1.0",
+  "author": {
+    "name": "Jérôme Mongeau",
+    "email": "jerome.mongeau@gmail.com"
+  },
+  "keywords": ["seo", "formation", "onboarding", "tutorat", "agence"],
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "jm-seo",
+  "owner": {
+    "name": "Jérôme Mongeau",
+    "email": "jerome.mongeau@gmail.com"
+  },
+  "metadata": {
+    "description": "Catalogue de plugins SEO de Jérôme Mongeau (formation, outillage)."
+  },
+  "plugins": [
+    {
+      "name": "formation-seo",
+      "source": "./plugins/formation-seo",
+      "description": "Formation SEO — tuteur d'onboarding pédagogique et base de connaissance pour apprenants en agence de marketing web."
+    }
+  ]
+}

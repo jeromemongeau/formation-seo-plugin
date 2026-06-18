@@ -1,0 +1,26 @@
+{
+  "_doc": "Preferences de l'apprenant — source de verite pour le rendu des modules et le ton du tuteur. Une copie par apprenant dans ./settings/<apprenant>.json. PROGRESS.md reste le digest pour le consultant ; ce fichier-ci est la config lisible par l'Agent. Demande/confirme ces valeurs au cold-start, puis tiens-t'y.",
+  "apprenant": "{{apprenant}}",
+  "date_maj": "{{date}}",
+
+  "theme": "light",
+  "_theme_options": ["light", "dark", "auto"],
+  "_theme_doc": "Injecte dans <html data-theme=\"...\"> du gabarit. 'auto' suit le reglage systeme du lecteur. Le lecteur peut quand meme basculer via le bouton (memorise localement, n'ecrase pas ce fichier).",
+
+  "voix": "complice",
+  "_voix_options": ["complice", "detective-socratique", "pragmatique-terrain", "architecte-conceptuel", "provocateur-subtil"],
+  "_voix_doc": "Le ton d'enseignement (oral + lecons). Voir references/voices.md. Change le ton, jamais le fond. Defaut : complice.",
+
+  "niveau": "debutant",
+  "_niveau_options": ["debutant", "intermediaire", "avance"],
+  "_niveau_doc": "Niveau global indicatif issu du cadrage. La maitrise reelle reste binaire et fondee sur les learning-records ; ce champ ne fait qu'orienter le sequencage et les analogies.",
+
+  "objectif": "",
+  "_objectif_doc": "Pourquoi l'apprenant se forme (objectif + le pourquoi derriere). Adapte le sequencage et les exemples.",
+
+  "terrain": "",
+  "_terrain_doc": "Terrain reel et acces (secteur/client en tete, outils web ouvert disponibles). Sert a ancrer les exercices.",
+
+  "langue": "fr",
+  "_langue_doc": "Langue des lecons generees."
+}
