@@ -22,7 +22,7 @@ Un rapport technique sur le vrai site de l'Apprenant rend chaque Principe tangib
 3. **Repérer 2-3 points d'enseignement** sur la **frontière ZPD** de l'Apprenant — pas tout corriger. Choisir des constats qui débloquent un Principe non encore acquis.
 4. **Enseigner principe-d'abord, situé.** Pour chaque point : nommer le Principe et son `améliore → Facette-du-Web`, le relier à ses voisins, puis montrer le constat dans *ses* données.
    - *Exemple :* LCP élevé → Principe *La vitesse et l'expérience de page* (D4) → améliore **Vitesse**, **Accessibilité** → « un Web plus rapide pour de vrais utilisateurs » (étoile polaire) → cause probable dans le rapport (image lourde, JS bloquant) → correctif priorisé.
-5. **Pratiquer & prouver.** Faire formuler à l'Apprenant le diagnostic d'un autre constat du rapport ; juger la compréhension. Si démontrée → **learning-record** + mise à jour de `PROGRESS.md`.
+5. **Pratiquer (s'il le veut).** Proposer à l'Apprenant de formuler le diagnostic d'un autre constat du rapport — une aide pour ancrer, pas un test. Quand il dit avoir compris → **learning-record** + mise à jour de `PROGRESS.md`.
 6. **Prioriser la suite** (lien vers D7 *Prioriser par impact et effort*) et **signaler au consultant** tout jugement délicat (« faut-il noindex cette section ? »).
 
 ## Cartographie constat → Principe (raccourcis fréquents)

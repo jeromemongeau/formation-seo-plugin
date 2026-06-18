@@ -3,23 +3,23 @@ apprenant: <nom>
 nœud: <slug-du-nœud>          # ex. information-gain  (Principe ou Tâche de la carte)
 type: <Principe | Tâche>
 domaine: <slug-du-domaine>     # ex. contenu
-statut: acquis                 # binaire : un learning-record n'existe que si la compréhension est PROUVÉE
+statut: acquis                 # marqué acquis quand l'APPRENANT dit avoir compris — pas un examen, pas une preuve exigée
 date: <AAAA-MM-JJ>
 ---
 
 # <Type> : <nom lisible du nœud>
 
-## Preuve de compréhension
-<Ce que l'Apprenant a dit/fait qui démontre une compréhension réelle — pas « a écouté », mais « a su… ». Citer le moment précis : la réponse au scénario, la mini-tâche réussie, le constat trouvé dans son rapport.>
+## Ce qu'on a vu
+<Le nœud enseigné en une ou deux phrases, et — s'il a pratiqué — ce que l'Apprenant a fait (scénario, mini-tâche, lecture de rapport). La pratique est facultative ; noter simplement ce qui s'est passé, sans le juger.>
 
 ## Lien à l'étoile polaire
-<Comment l'Apprenant a relié ce nœud à « améliorer le Web » / à la Facette concernée. Confirme la compréhension systémique, pas seulement procédurale.>
+<Comment ce nœud se rattache à « améliorer le Web » / à la Facette concernée — l'ancrage donné pendant la leçon.>
 
-## Connexions saisies
-<Arêtes que l'Apprenant a su mobiliser : « a relié X à Y via amplifie/requiert ». Marque la compréhension en relation.>
+## Connexions abordées
+<Arêtes mises en lumière : « X relié à Y via amplifie/requiert ». Aide à situer le nœud dans le système pour la révision.>
 
 ## Zones encore floues
-<Ce qui reste fragile ou non testé — informe la prochaine frontière ZPD. Laisser vide si rien.>
+<Ce que l'Apprenant a dit vouloir revoir, ou ce qui mérite d'être approfondi plus tard. Laisser vide si rien.>
 
 ## À valider avec le consultant
 <Jugements de valeur ou questions ouvertes signalés à Jérôme (async). Laisser vide si rien.>

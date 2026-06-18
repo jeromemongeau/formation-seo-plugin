@@ -13,7 +13,7 @@
 
   "niveau": "debutant",
   "_niveau_options": ["debutant", "intermediaire", "avance"],
-  "_niveau_doc": "Niveau global indicatif issu du cadrage. La maitrise reelle reste binaire et fondee sur les learning-records ; ce champ ne fait qu'orienter le sequencage et les analogies.",
+  "_niveau_doc": "Niveau global indicatif issu du cadrage. Un noeud est acquis quand l'Apprenant declare l'avoir compris (consigne par un learning-record, sans examen) ; ce champ ne fait qu'orienter le sequencage et les analogies.",
 
   "objectif": "",
   "_objectif_doc": "Pourquoi l'apprenant se forme (objectif + le pourquoi derriere). Adapte le sequencage et les exemples.",

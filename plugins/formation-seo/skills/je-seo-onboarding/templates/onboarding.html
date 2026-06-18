@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="{{theme}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- FEUILLE DE DECISIONS (cold-start) — l'Apprenant la remplit une seule fois, au premier install.
+       L'Agent l'ecrit a la racine du dossier de travail (ex. ./demarrage.html) et y renvoie par un
+       lien markdown cliquable (jamais une commande de terminal). Double-clic depuis l'explorateur
+       pour l'ouvrir dans le navigateur, cocher/remplir, puis « Copier mes reponses pour Claude » et
+       coller le bloc dans le chat. L'Agent en deduit ./settings/<apprenant>.json + PROGRESS.md.
+
+       DEUX CHEMINS (en tete) :
+         - Demarrage rapide  : l'Apprenant donne juste son TOKEN a Claude dans le chat ; defauts appliques.
+         - Demarrage complet : il remplit la feuille ci-dessous pour une formation sur mesure des le depart.
+
+       Le TOKEN ne se tape JAMAIS dans cette page (rien n'est enregistre cote fichier) : il se colle
+       dans le chat, ou l'Agent ecrit .mcp.json (cf. SKILL.md, « Premiere connexion »). -->
+  <title>Bienvenue — réglons ta formation SEO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --teal:#005A5B; --heading:#005A5B; --amber:#D98324; --jade:#6B8E7E;
+      --ink:#3C3836; --canvas:#F0F0EC; --soft:#e8e8e1; --panel:rgba(255,255,255,.55);
+      --line:#d7d7cf; --on-brand:#F0F0EC;
+    }
+    [data-theme="dark"]{
+      --teal:#0c6f68; --heading:#6fc9bd; --amber:#E8973A; --jade:#94b3a4;
+      --ink:#e8e8e2; --canvas:#11211f; --soft:#18302b; --panel:rgba(255,255,255,.05); --line:#2b3f3a;
+    }
+    @media (prefers-color-scheme: dark){
+      :root:not([data-theme="light"]):not([data-theme="dark"]){
+        --teal:#0c6f68; --heading:#6fc9bd; --amber:#E8973A; --jade:#94b3a4;
+        --ink:#e8e8e2; --canvas:#11211f; --soft:#18302b; --panel:rgba(255,255,255,.05); --line:#2b3f3a;
+      }
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:"Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      color:var(--ink); background:var(--canvas); line-height:1.6;
+      max-width:760px; margin:0 auto; padding:44px 26px;
+    }
+    h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif; color:var(--heading)}
+    header{border-bottom:3px solid var(--teal); padding-bottom:16px; margin-bottom:8px}
+    .eyebrow{font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--jade); margin:0; font-weight:700}
+    h1{font-size:2rem; line-height:1.15; margin:.2em 0 .1em; font-weight:700}
+    .sub{font-size:.95rem; color:var(--jade); margin:.2em 0 0}
+    h2{font-size:1.25rem; margin-top:34px; border-bottom:1px solid var(--line); padding-bottom:6px}
+    /* Deux chemins de demarrage */
+    .paths{display:flex; gap:16px; flex-wrap:wrap; margin:26px 0 6px}
+    .path{flex:1 1 280px; border:1px solid var(--line); border-radius:10px; padding:18px 20px; background:var(--panel)}
+    .path.fast{border-left:4px solid var(--amber)}
+    .path.full{border-left:4px solid var(--teal)}
+    .path h3{margin:.1em 0 .4em; font-size:1.1rem; color:var(--heading)}
+    .path .badge{display:inline-block; font-size:.7rem; letter-spacing:.05em; text-transform:uppercase;
+      color:#fff; border-radius:999px; padding:2px 10px; margin-bottom:8px; font-weight:700}
+    .path.fast .badge{background:var(--amber)}
+    .path.full .badge{background:var(--teal)}
+    .path p{margin:.3em 0; font-size:.95rem}
+    /* Formulaire */
+    fieldset{border:1px solid var(--line); border-left:4px solid var(--teal);
+      background:var(--panel); border-radius:0 8px 8px 0; padding:14px 20px 18px; margin:18px 0}
+    legend{font-family:"Source Serif 4",serif; color:var(--heading); font-weight:700; padding:0 8px; font-size:1.05rem}
+    .hint{font-size:.85rem; color:var(--jade); margin:.1em 0 .8em}
+    label.opt{display:block; padding:5px 0; cursor:pointer}
+    label.opt input{margin-right:8px; transform:translateY(1px)}
+    .grid{display:flex; flex-wrap:wrap; gap:4px 26px}
+    .grid label.opt{flex:1 1 200px}
+    .field{margin:10px 0}
+    .field label{display:block; font-weight:700; font-size:.9rem; margin-bottom:4px}
+    input[type="text"], textarea{
+      width:100%; font-family:"Lato",sans-serif; font-size:.95rem; color:var(--ink);
+      background:var(--canvas); border:1px solid var(--line); border-radius:6px; padding:9px 11px}
+    textarea{min-height:54px; resize:vertical}
+    .row{display:flex; gap:16px; flex-wrap:wrap}
+    .row .field{flex:1 1 220px}
+    /* Sortie a copier */
+    .out{border:1px solid var(--line); border-left:4px solid var(--amber);
+      background:var(--soft); border-radius:0 8px 8px 0; padding:18px 20px; margin:30px 0}
+    .out h2{margin-top:0; border:0}
+    button{font-family:"Lato",sans-serif; font-size:.92rem; font-weight:700; color:var(--on-brand);
+      background:var(--teal); border:0; border-radius:999px; padding:10px 20px; cursor:pointer}
+    button:hover{background:var(--amber)}
+    #copied{font-size:.85rem; color:var(--jade); margin-left:12px; font-weight:700}
+    #summary{margin-top:14px; min-height:120px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.85rem}
+    .note{background:var(--soft); border-radius:8px; padding:12px 16px; margin:14px 0; font-size:.9rem}
+    .note strong{color:var(--heading)}
+    footer{margin-top:40px; border-top:1px solid var(--line); padding-top:16px; font-size:.86rem; color:var(--jade)}
+    .theme-toggle{position:fixed; top:14px; right:14px; z-index:10; font-family:"Lato",sans-serif;
+      font-size:.78rem; font-weight:700; color:var(--heading); background:var(--panel);
+      border:1px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer}
+    @media print{ body{padding:0; max-width:none} button{display:none} }
+  </style>
+</head>
+<body>
+  <button id="themeBtn" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Basculer le theme clair/sombre">Theme</button>
+
+  <header>
+    <p class="eyebrow">Premier démarrage · Formation SEO</p>
+    <h1>Bienvenue — réglons ta formation</h1>
+    <p class="sub">Deux minutes pour que Claude t'enseigne le SEO à ton rythme, dans ton ton, sur ton terrain.</p>
+  </header>
+
+  <!-- DEUX CHEMINS -->
+  <div class="paths">
+    <div class="path fast">
+      <span class="badge">Le plus simple</span>
+      <h3>Démarrage rapide</h3>
+      <p>Tu veux juste commencer ? <strong>Donne ton token à Claude dans le chat</strong> — c'est tout.</p>
+      <p>On applique des réglages par défaut (ton complice, thème clair) et on ajuste en cours de route, sans formulaire.</p>
+    </div>
+    <div class="path full">
+      <span class="badge">Sur mesure</span>
+      <h3>Démarrage complet</h3>
+      <p>Remplis la feuille ci-dessous (coche et écris), clique <strong>« Copier mes réponses »</strong>, et colle le bloc dans le chat.</p>
+      <p>Claude taille la formation à ton objectif, ton terrain et ton ton dès le premier cours.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Le token ne se tape pas ici.</strong> Tu le colles directement à Claude dans la conversation
+    (rien n'est enregistré dans cette page). C'est lui qui ouvre l'accès à la base de connaissance.
+  </div>
+
+  <h2>La feuille de décisions</h2>
+  <p class="hint">Tout est optionnel : laisse vide ce dont tu n'es pas sûr, on y reviendra ensemble.</p>
+
+  <form id="sheet">
+    <fieldset>
+      <legend>Qui es-tu</legend>
+      <div class="field">
+        <label for="prenom">Ton prénom</label>
+        <input type="text" id="prenom" placeholder="ex. Marc" />
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Le ton de Claude — choisis une voix</legend>
+      <p class="hint">Le ton change, jamais le fond. Tu pourras dire « change de voix » à tout moment.</p>
+      <label class="opt"><input type="radio" name="voix" value="Le Complice" checked /> <strong>Le Complice</strong> — pair-à-pair, encourageant</label>
+      <label class="opt"><input type="radio" name="voix" value="Le Détective Socratique" /> <strong>Le Détective Socratique</strong> — te fait trouver par des questions</label>
+      <label class="opt"><input type="radio" name="voix" value="Le Pragmatique de Terrain" /> <strong>Le Pragmatique de Terrain</strong> — zéro blabla, droit au but</label>
+      <label class="opt"><input type="radio" name="voix" value="L'Architecte Conceptuel" /> <strong>L'Architecte Conceptuel</strong> — analogies et grands schémas</label>
+      <label class="opt"><input type="radio" name="voix" value="Le Provocateur Subtil" /> <strong>Le Provocateur Subtil</strong> — ironie bienveillante</label>
+    </fieldset>
+
+    <div class="row">
+      <fieldset style="flex:1 1 260px">
+        <legend>Thème d'affichage</legend>
+        <label class="opt"><input type="radio" name="theme" value="clair" checked /> Clair</label>
+        <label class="opt"><input type="radio" name="theme" value="sombre" /> Sombre</label>
+        <label class="opt"><input type="radio" name="theme" value="auto" /> Auto (suit mon système)</label>
+      </fieldset>
+      <fieldset style="flex:1 1 260px">
+        <legend>Ton aisance en SEO (au feeling)</legend>
+        <p class="hint">Juste pour orienter le départ — pas un examen.</p>
+        <label class="opt"><input type="radio" name="niveau" value="débutant" checked /> Débutant</label>
+        <label class="opt"><input type="radio" name="niveau" value="intermédiaire" /> Intermédiaire</label>
+        <label class="opt"><input type="radio" name="niveau" value="avancé" /> Avancé</label>
+      </fieldset>
+    </div>
+
+    <fieldset>
+      <legend>Pourquoi tu apprends le SEO</legend>
+      <div class="field">
+        <label for="objectif">Ton objectif, et le pourquoi derrière</label>
+        <textarea id="objectif" placeholder="ex. préparer un mandat client e-commerce ; je veux savoir prioriser les actions"></textarea>
+      </div>
+      <div class="field">
+        <label for="echeance">Une échéance, s'il y en a une</label>
+        <input type="text" id="echeance" placeholder="ex. septembre / aucune" />
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Ton terrain réel (le bac à sable)</legend>
+      <p class="hint">Apprendre sur un vrai site bat les exemples abstraits.</p>
+      <div class="field">
+        <label for="terrain">Un site ou projet qu'on peut utiliser</label>
+        <input type="text" id="terrain" placeholder="ex. monsite.com / aucun pour l'instant" />
+      </div>
+      <label style="font-weight:700; font-size:.9rem">Les accès que tu as :</label>
+      <div class="grid" style="margin-top:6px">
+        <label class="opt"><input type="checkbox" name="acces" value="Google Search Console" /> Google Search Console (GSC)</label>
+        <label class="opt"><input type="checkbox" name="acces" value="Google Analytics 4" /> Google Analytics 4 (GA4)</label>
+        <label class="opt"><input type="checkbox" name="acces" value="un crawler" /> Un crawler (Screaming Frog…)</label>
+        <label class="opt"><input type="checkbox" name="acces" value="aucun" /> Aucun pour l'instant</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Ton bagage qui transfère</legend>
+      <p class="hint">Ce que tu sais déjà sert d'ancrage aux analogies.</p>
+      <div class="grid">
+        <label class="opt"><input type="checkbox" name="bagage" value="développement / technique" /> Développement / technique</label>
+        <label class="opt"><input type="checkbox" name="bagage" value="rédaction / marketing" /> Rédaction / marketing</label>
+        <label class="opt"><input type="checkbox" name="bagage" value="data / Excel / regex" /> Data / Excel / regex</label>
+      </div>
+      <div class="field" style="margin-top:8px">
+        <label for="bagage_autre">Autre chose</label>
+        <input type="text" id="bagage_autre" placeholder="ex. gestion de projet, design…" />
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Ce qui t'intéresse — coche les thèmes</legend>
+      <p class="hint">Pas obligé de tout couvrir. On commencera là où l'intérêt est haut.</p>
+      <div class="grid">
+        <label class="opt"><input type="checkbox" name="theme_interet" value="Travailler avec Claude Code" /> Travailler en SEO avec Claude Code</label>
+        <label class="opt"><input type="checkbox" name="theme_interet" value="Fondations" /> Fondations</label>
+        <label class="opt"><input type="checkbox" name="theme_interet" value="Recherche de mots-clés & intention" /> Recherche de mots-clés & intention</label>
+        <label class="opt"><input type="checkbox" name="theme_interet" value="Contenu" /> Contenu</label>
+        <label class="opt"><input type="checkbox" name="theme_interet" value="Technique" /> Technique</label>
+        <label class="opt"><input type="checkbox" name="theme_interet" value="Autorité & liens" /> Autorité & liens</label>
+        <label class="opt"><input type="checkbox" name="theme_interet" value="Mesure, analytics & reporting" /> Mesure, analytics & reporting</label>
+        <label class="opt"><input type="checkbox" name="theme_interet" value="Process & exécution d'un mandat" /> Process & exécution d'un mandat</label>
+        <label class="opt"><input type="checkbox" name="theme_interet" value="SEO pour l'IA (GEO / AEO / LLMO)" /> SEO pour l'IA (GEO / AEO / LLMO)</label>
+        <label class="opt"><input type="checkbox" name="theme_interet" value="Scénarios à risque" /> Scénarios à risque</label>
+        <label class="opt"><input type="checkbox" name="theme_interet" value="Automatisation & data" /> Automatisation & data</label>
+        <label class="opt"><input type="checkbox" name="theme_interet" value="Spécialisations" /> Spécialisations</label>
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="out">
+    <h2>Envoyer mes réponses à Claude</h2>
+    <p>Clique pour rassembler tes choix, puis colle le bloc dans la conversation.</p>
+    <button type="button" onclick="buildSummary()">Copier mes réponses pour Claude</button>
+    <span id="copied"></span>
+    <textarea id="summary" readonly placeholder="Tes réponses apparaîtront ici après le clic."></textarea>
+  </div>
+
+  <footer>
+    Tu peux modifier n'importe lequel de ces choix plus tard — dis-le simplement à Claude.
+    Pour démarrer tout de suite : donne-lui ton token dans le chat.
+  </footer>
+
+  <script>
+    (function(){
+      var root=document.documentElement, btn;
+      var saved=null; try{ saved=localStorage.getItem('lesson-theme'); }catch(e){}
+      var attr=root.getAttribute('data-theme');
+      var theme = saved
+        || (attr==='light'||attr==='dark' ? attr
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light'));
+      root.setAttribute('data-theme', theme);
+      function label(){ btn.textContent = root.getAttribute('data-theme')==='dark' ? 'Mode clair' : 'Mode sombre'; }
+      window.toggleTheme=function(){
+        var next = root.getAttribute('data-theme')==='dark' ? 'light':'dark';
+        root.setAttribute('data-theme', next);
+        try{ localStorage.setItem('lesson-theme', next); }catch(e){}
+        label();
+      };
+      document.addEventListener('DOMContentLoaded', function(){ btn=document.getElementById('themeBtn'); label(); });
+    })();
+
+    function val(id){ var el=document.getElementById(id); return el ? el.value.trim() : ""; }
+    function radio(name){ var el=document.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : ""; }
+    function checks(name){
+      return Array.prototype.slice.call(document.querySelectorAll('input[name="'+name+'"]:checked')).map(function(e){return e.value;});
+    }
+    function line(label, value){ return value && value.length ? label + " : " + value + "\n" : ""; }
+
+    function buildSummary(){
+      var bagage = checks("bagage");
+      var autre = val("bagage_autre"); if(autre){ bagage.push(autre); }
+      var txt = "=== Mes réglages de formation ===\n";
+      txt += line("Prénom", val("prenom"));
+      txt += line("Voix", radio("voix"));
+      txt += line("Thème", radio("theme"));
+      txt += line("Aisance ressentie", radio("niveau"));
+      txt += line("Objectif", val("objectif"));
+      txt += line("Échéance", val("echeance"));
+      txt += line("Terrain", val("terrain"));
+      txt += line("Accès", checks("acces").join(", "));
+      txt += line("Bagage", bagage.join(", "));
+      txt += line("Thèmes qui m'intéressent", checks("theme_interet").join(", "));
+      var out = document.getElementById("summary");
+      out.value = txt;
+      try{
+        navigator.clipboard.writeText(txt).then(function(){
+          document.getElementById("copied").textContent = "Copié — colle-le dans le chat.";
+        }, function(){
+          out.select(); document.getElementById("copied").textContent = "Sélectionne le texte et copie-le (Ctrl+C).";
+        });
+      }catch(e){
+        out.select(); document.getElementById("copied").textContent = "Sélectionne le texte et copie-le (Ctrl+C).";
+      }
+    }
+  </script>
+</body>
+</html>

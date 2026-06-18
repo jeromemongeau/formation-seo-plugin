@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="{{theme}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- MENU DES COURS — catalogue des grandes thematiques disponibles. L'Agent l'ecrit a la racine
+       du dossier de travail (ex. ./menu-cours.html) et y renvoie par un lien markdown cliquable
+       (jamais une commande de terminal). L'Apprenant le parcourt et dit a Claude par quoi commencer.
+
+       SOURCE : references/map/index.md (12 grandes thematiques : phare + 11 domaines). Les titres et
+       roles d'une ligne viennent de la carte ; si la carte evolue, regenerer ce menu. Les sous-themes
+       (les 3 sujets par domaine) restent dynamiques cote map/ — ne pas les figer ici.
+
+       Le numero {{date}} / {{apprenant}} sont optionnels (entete personnalise). Theme clair/sombre via
+       data-theme, comme les lecons. -->
+  <title>Menu des cours — Formation SEO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --teal:#005A5B; --heading:#005A5B; --amber:#D98324; --jade:#6B8E7E;
+      --ink:#3C3836; --canvas:#F0F0EC; --soft:#e8e8e1; --panel:rgba(255,255,255,.55);
+      --line:#d7d7cf; --on-brand:#F0F0EC;
+    }
+    [data-theme="dark"]{
+      --teal:#0c6f68; --heading:#6fc9bd; --amber:#E8973A; --jade:#94b3a4;
+      --ink:#e8e8e2; --canvas:#11211f; --soft:#18302b; --panel:rgba(255,255,255,.05); --line:#2b3f3a;
+    }
+    @media (prefers-color-scheme: dark){
+      :root:not([data-theme="light"]):not([data-theme="dark"]){
+        --teal:#0c6f68; --heading:#6fc9bd; --amber:#E8973A; --jade:#94b3a4;
+        --ink:#e8e8e2; --canvas:#11211f; --soft:#18302b; --panel:rgba(255,255,255,.05); --line:#2b3f3a;
+      }
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:"Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      color:var(--ink); background:var(--canvas); line-height:1.6;
+      max-width:880px; margin:0 auto; padding:44px 26px;
+    }
+    h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif; color:var(--heading)}
+    header{border-bottom:3px solid var(--teal); padding-bottom:16px; margin-bottom:8px}
+    .eyebrow{font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--jade); margin:0; font-weight:700}
+    h1{font-size:2rem; line-height:1.15; margin:.2em 0 .1em; font-weight:700}
+    .sub{font-size:.95rem; color:var(--jade); margin:.2em 0 0}
+    /* Bandeau parcours recommande */
+    .path-note{background:var(--soft); border-left:4px solid var(--amber);
+      border-radius:0 8px 8px 0; padding:14px 18px; margin:24px 0; font-size:.92rem}
+    .path-note strong{color:var(--heading)}
+    .path-note code{background:rgba(0,90,91,.10); padding:.1em .4em; border-radius:4px; color:var(--heading); font-size:.92em}
+    h2{font-size:1.3rem; margin-top:30px; border-bottom:1px solid var(--line); padding-bottom:6px}
+    /* Grille de cartes */
+    .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:16px; margin:22px 0}
+    .card{border:1px solid var(--line); border-left:4px solid var(--teal);
+      background:var(--panel); border-radius:0 10px 10px 0; padding:16px 18px; display:flex; flex-direction:column}
+    .card .num{font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--jade); font-weight:700; margin:0}
+    .card h3{margin:.25em 0 .35em; font-size:1.08rem; line-height:1.25}
+    .card p{margin:0; font-size:.92rem; color:var(--ink)}
+    /* Carte phare = entree recommandee */
+    .card.flag{border-left-color:var(--amber); background:var(--soft)}
+    .card .badge{display:inline-block; font-size:.68rem; letter-spacing:.05em; text-transform:uppercase;
+      color:#fff; background:var(--amber); border-radius:999px; padding:2px 9px; margin-bottom:6px; font-weight:700; align-self:flex-start}
+    .how{background:var(--soft); border-radius:8px; padding:14px 18px; margin:26px 0 0; font-size:.92rem}
+    .how strong{color:var(--heading)}
+    footer{margin-top:36px; border-top:1px solid var(--line); padding-top:16px; font-size:.86rem; color:var(--jade)}
+    .theme-toggle{position:fixed; top:14px; right:14px; z-index:10; font-family:"Lato",sans-serif;
+      font-size:.78rem; font-weight:700; color:var(--heading); background:var(--panel);
+      border:1px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer}
+    @media print{ body{padding:0; max-width:none} .theme-toggle{display:none} }
+  </style>
+</head>
+<body>
+  <button id="themeBtn" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Basculer le theme clair/sombre">Theme</button>
+
+  <header>
+    <p class="eyebrow">Catalogue · Formation SEO</p>
+    <h1>Le menu des cours</h1>
+    <p class="sub">Les grandes thématiques disponibles. Parcours-les, puis dis à Claude par où tu veux commencer.</p>
+  </header>
+
+  <div class="path-note">
+    <strong>Pas sûr par où démarrer ?</strong> Le parcours conseillé :
+    <code>Travailler avec Claude Code</code> → <code>Fondations</code> → <code>Recherche &amp; intention</code>
+    → <code>Contenu</code> → <code>Technique</code> → <code>Mesure</code>, puis le reste selon ton mandat.
+    Ce n'est pas un calendrier : Claude suit <em>ton</em> rythme et ne t'enseigne un thème que quand ses bases sont là.
+  </div>
+
+  <h2>Les 12 grandes thématiques</h2>
+  <div class="grid">
+    <div class="card flag">
+      <span class="badge">Entrée recommandée</span>
+      <p class="num">Domaine phare</p>
+      <h3>Travailler en SEO avec Claude Code</h3>
+      <p>L'outil avant le métier : collaborer avec un agent IA, vérifier avant de faire confiance.</p>
+    </div>
+    <div class="card">
+      <p class="num">Thème 1</p>
+      <h3>Fondations</h3>
+      <p>Comment marche la recherche ; les 3 piliers (technique, contenu, autorité).</p>
+    </div>
+    <div class="card">
+      <p class="num">Thème 2</p>
+      <h3>Recherche de mots-clés &amp; intention</h3>
+      <p>Comprendre la demande réelle derrière une requête.</p>
+    </div>
+    <div class="card">
+      <p class="num">Thème 3</p>
+      <h3>Contenu</h3>
+      <p>Répondre à la demande mieux que quiconque — information gain &amp; consensus.</p>
+    </div>
+    <div class="card">
+      <p class="num">Thème 4</p>
+      <h3>Technique</h3>
+      <p>Rendre le site crawlable, rapide et indexable.</p>
+    </div>
+    <div class="card">
+      <p class="num">Thème 5</p>
+      <h3>Autorité &amp; liens</h3>
+      <p>Réputation et confiance off-page.</p>
+    </div>
+    <div class="card">
+      <p class="num">Thème 6</p>
+      <h3>Mesure, analytics &amp; reporting</h3>
+      <p>Savoir si ça marche, et le montrer.</p>
+    </div>
+    <div class="card">
+      <p class="num">Thème 7</p>
+      <h3>Process &amp; exécution d'un mandat</h3>
+      <p>Mener un mandat SEO de bout en bout.</p>
+    </div>
+    <div class="card">
+      <p class="num">Thème 8</p>
+      <h3>SEO pour l'IA (GEO / AEO / LLMO)</h3>
+      <p>Être trouvé et cité par les moteurs génératifs.</p>
+    </div>
+    <div class="card">
+      <p class="num">Thème 9</p>
+      <h3>Scénarios à risque</h3>
+      <p>Migrations, chutes de trafic, core updates, pénalités.</p>
+    </div>
+    <div class="card">
+      <p class="num">Thème 10</p>
+      <h3>Automatisation &amp; data</h3>
+      <p>RegEx, scripts, données à l'échelle.</p>
+    </div>
+    <div class="card">
+      <p class="num">Thème 11</p>
+      <h3>Spécialisations</h3>
+      <p>Local, e-commerce, international…</p>
+    </div>
+  </div>
+
+  <div class="how">
+    <strong>Comment commencer :</strong> dis simplement à Claude « j'aimerais commencer par <em>Technique</em> »
+    (ou n'importe quel thème), ou « par où tu me conseilles ? ». Tu peux changer de thème quand tu veux —
+    chaque cours reste relié à l'étoile polaire : rendre le Web plus utile, rapide, fiable et accessible.
+  </div>
+
+  <footer>
+    Menu des cours · Formation SEO · pour le détail d'un thème, demande à Claude de t'en présenter les sujets.
+  </footer>
+
+  <script>
+    (function(){
+      var root=document.documentElement, btn;
+      var saved=null; try{ saved=localStorage.getItem('lesson-theme'); }catch(e){}
+      var attr=root.getAttribute('data-theme');
+      var theme = saved
+        || (attr==='light'||attr==='dark' ? attr
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light'));
+      root.setAttribute('data-theme', theme);
+      function label(){ btn.textContent = root.getAttribute('data-theme')==='dark' ? 'Mode clair' : 'Mode sombre'; }
+      window.toggleTheme=function(){
+        var next = root.getAttribute('data-theme')==='dark' ? 'light':'dark';
+        root.setAttribute('data-theme', next);
+        try{ localStorage.setItem('lesson-theme', next); }catch(e){}
+        label();
+      };
+      document.addEventListener('DOMContentLoaded', function(){ btn=document.getElementById('themeBtn'); label(); });
+    })();
+  </script>
+</body>
+</html>

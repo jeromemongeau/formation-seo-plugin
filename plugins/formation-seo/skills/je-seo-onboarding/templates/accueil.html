@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="{{theme}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- TABLEAU DE BORD (hub) — le point d'entree unique de l'Apprenant. L'Agent l'ecrit a la racine
+       du dossier de travail (ex. ./accueil.html) et y renvoie par un lien markdown cliquable. Un seul
+       fichier a ouvrir pour tout retrouver : reprendre la derniere lecon, le menu des cours, toutes
+       ses lecons, son suivi, ses reglages.
+
+       PLACEHOLDERS a remplir : {{apprenant}}, {{theme}}, {{lien_derniere_lecon}}, {{titre_derniere_lecon}}.
+       Les autres liens sont relatifs et stables (menu-cours.html, PROGRESS.md, settings/, lessons/).
+       Regenerer apres chaque nouvelle lecon pour que « Reprendre » pointe vers la plus recente.
+       Bascule de theme partagee avec les lecons (meme cle localStorage). -->
+  <title>Mon accueil — Formation SEO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --teal:#005A5B; --heading:#005A5B; --amber:#D98324; --jade:#6B8E7E;
+      --ink:#3C3836; --canvas:#F0F0EC; --soft:#e8e8e1; --panel:rgba(255,255,255,.55);
+      --line:#d7d7cf; --on-brand:#F0F0EC;
+    }
+    [data-theme="dark"]{
+      --teal:#0c6f68; --heading:#6fc9bd; --amber:#E8973A; --jade:#94b3a4;
+      --ink:#e8e8e2; --canvas:#11211f; --soft:#18302b; --panel:rgba(255,255,255,.05); --line:#2b3f3a;
+    }
+    @media (prefers-color-scheme: dark){
+      :root:not([data-theme="light"]):not([data-theme="dark"]){
+        --teal:#0c6f68; --heading:#6fc9bd; --amber:#E8973A; --jade:#94b3a4;
+        --ink:#e8e8e2; --canvas:#11211f; --soft:#18302b; --panel:rgba(255,255,255,.05); --line:#2b3f3a;
+      }
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:"Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      color:var(--ink); background:var(--canvas); line-height:1.6;
+      max-width:820px; margin:0 auto; padding:44px 26px;
+    }
+    h1,h2,h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif; color:var(--heading)}
+    header{border-bottom:3px solid var(--teal); padding-bottom:16px; margin-bottom:8px}
+    .eyebrow{font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--jade); margin:0; font-weight:700}
+    h1{font-size:2rem; line-height:1.15; margin:.2em 0 .1em; font-weight:700}
+    .sub{font-size:.95rem; color:var(--jade); margin:.2em 0 0}
+    /* Reprendre — carte large en avant */
+    .resume{display:block; text-decoration:none; color:inherit; border:1px solid var(--line);
+      border-left:4px solid var(--amber); background:var(--soft); border-radius:0 12px 12px 0;
+      padding:20px 24px; margin:26px 0}
+    .resume:hover{border-color:var(--amber)}
+    .resume .num{font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--jade); font-weight:700; margin:0}
+    .resume h2{margin:.25em 0 .2em; border:0; font-size:1.35rem; color:var(--heading)}
+    .resume p{margin:0; font-size:.92rem}
+    /* Grille de raccourcis */
+    .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; margin:18px 0}
+    a.tile{display:block; text-decoration:none; color:inherit; border:1px solid var(--line);
+      border-left:4px solid var(--teal); background:var(--panel); border-radius:0 10px 10px 0; padding:16px 18px}
+    a.tile:hover{border-left-color:var(--amber)}
+    a.tile h3{margin:0 0 .3em; font-size:1.06rem}
+    a.tile p{margin:0; font-size:.9rem; color:var(--ink)}
+    .theme-toggle{position:fixed; top:14px; right:14px; z-index:10; font-family:"Lato",sans-serif;
+      font-size:.78rem; font-weight:700; color:var(--heading); background:var(--panel);
+      border:1px solid var(--line); border-radius:999px; padding:6px 14px; cursor:pointer}
+    footer{margin-top:36px; border-top:1px solid var(--line); padding-top:16px; font-size:.86rem; color:var(--jade)}
+    @media print{ body{padding:0; max-width:none} .theme-toggle{display:none} }
+  </style>
+</head>
+<body>
+  <button id="themeBtn" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Basculer le theme clair/sombre">Theme</button>
+
+  <header>
+    <p class="eyebrow">Tableau de bord · Formation SEO</p>
+    <h1>Bonjour {{apprenant}}</h1>
+    <p class="sub">Ton point de départ. Tout ce dont tu as besoin est à un clic.</p>
+  </header>
+
+  <a class="resume" href="{{lien_derniere_lecon}}">
+    <p class="num">Reprendre où tu en étais</p>
+    <h2>{{titre_derniere_lecon}}</h2>
+    <p>Rouvre ta dernière leçon pour la relire ou la terminer.</p>
+  </a>
+
+  <div class="grid">
+    <a class="tile" href="menu-cours.html">
+      <h3>Le menu des cours</h3>
+      <p>Parcours les 12 grandes thématiques et choisis par où continuer.</p>
+    </a>
+    <a class="tile" href="lessons/{{apprenant}}/">
+      <h3>Toutes mes leçons</h3>
+      <p>Le dossier de tes leçons, à rouvrir quand tu veux réviser.</p>
+    </a>
+    <a class="tile" href="PROGRESS.md">
+      <h3>Mon suivi</h3>
+      <p>Ce que tu as marqué acquis et ton prochain pas suggéré.</p>
+    </a>
+    <a class="tile" href="settings/{{apprenant}}.json">
+      <h3>Mes réglages</h3>
+      <p>Ton ton, ton thème, ton objectif — modifiables à tout moment.</p>
+    </a>
+  </div>
+
+  <footer>
+    Une question, une envie de changer quelque chose ? Dis-le simplement à Claude dans la conversation.
+  </footer>
+
+  <script>
+    (function(){
+      var root=document.documentElement, btn;
+      var saved=null; try{ saved=localStorage.getItem('lesson-theme'); }catch(e){}
+      var attr=root.getAttribute('data-theme');
+      var theme = saved
+        || (attr==='light'||attr==='dark' ? attr
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light'));
+      root.setAttribute('data-theme', theme);
+      function label(){ btn.textContent = root.getAttribute('data-theme')==='dark' ? 'Mode clair' : 'Mode sombre'; }
+      window.toggleTheme=function(){
+        var next = root.getAttribute('data-theme')==='dark' ? 'light':'dark';
+        root.setAttribute('data-theme', next);
+        try{ localStorage.setItem('lesson-theme', next); }catch(e){}
+        label();
+      };
+      document.addEventListener('DOMContentLoaded', function(){ btn=document.getElementById('themeBtn'); label(); });
+    })();
+  </script>
+</body>
+</html>

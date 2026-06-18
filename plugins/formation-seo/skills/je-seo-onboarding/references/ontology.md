@@ -53,8 +53,8 @@ Vocabulaire fermé pour l'étoile polaire — cinq nœuds `:Facette` (préfixe `
 
 ## Maîtrise & progression (rappel)
 
-- **Nœud acquis** = un Principe/Tâche prouvé par un learning-record (maîtrise **binaire**, pas de niveau).
-- **Frontière ZPD** = nœuds non-acquis dont toutes les arêtes `requiert` pointent vers des nœuds acquis. L'Agent enseigne à la frontière.
+- **Nœud acquis** = un Principe/Tâche que **l'Apprenant a déclaré avoir compris** (à son rythme, sans examen) ; un learning-record le consigne. Pas de niveau.
+- **Frontière ZPD** = nœuds non-acquis dont toutes les arêtes `requiert` pointent vers des nœuds acquis. L'Agent **suggère** d'enseigner à la frontière ; l'Apprenant garde la main sur le tempo.
 
 ## Format d'instanciation (dans les fichiers de `map/`)
 

@@ -6,7 +6,8 @@
   <!-- GABARIT DE LECON v2 — l'unite d'enseignement primaire : un artefact durable par noeud enseigne.
        Remplacer chaque {{placeholder}}. Une lecon = UN noeud, relie a l'etoile polaire.
        Enregistrer sous ./lessons/<apprenant>/0001-slug.html (numero incremente).
-       Garder les citations web ouvert. Ouvrir : double-clic, ou `start 0001-slug.html` (Windows).
+       Garder les citations web ouvert. L'Agent renvoie vers ce fichier par un lien markdown
+       cliquable (jamais une commande de terminal) ; double-clic depuis l'explorateur pour le rendu navigateur.
 
        ORDRE DES BLOCS (issu des retours pedagogiques, ne pas reordonner sans raison) :
          1. Header           5. La carte du territoire (en relation, REMONTEE)
@@ -68,7 +69,6 @@
     .star{background:var(--soft); border-left:4px solid var(--amber);
       padding:16px 20px; border-radius:0 8px 8px 0; margin:24px 0}
     .star p{margin:.4em 0}
-    .star .ai{font-size:.85rem; color:var(--jade); font-style:italic; margin-top:.6em}
     /* 3. Objectif observable */
     .goal{border:1px solid var(--line); border-left:4px solid var(--teal);
       background:var(--panel); border-radius:0 8px 8px 0; padding:18px 22px; margin:26px 0}
@@ -79,6 +79,10 @@
     li{margin:.3em 0}
     .accent{color:var(--amber); font-weight:700}
     em.en{font-style:italic}  /* terme technique anglais — uniformise en italique partout */
+    /* Jargon survolable : enrobe un terme technique pour afficher sa definition au survol.
+       Usage : <span class="term" title="Search Engine Results Page : la page de resultats">SERP</span>
+       La definition vient du glossaire ; garder court. Sur mobile, un appui long affiche l'infobulle. */
+    .term{border-bottom:1px dotted var(--jade); cursor:help}
     .kpi{background:var(--teal); color:var(--on-brand); border-radius:8px; padding:14px 20px; margin:20px 0; font-size:1.02rem}
     .kpi b{color:#F2B873}
     table{border-collapse:collapse; width:100%; margin:18px 0; font-size:.94rem}
@@ -157,7 +161,6 @@
     <p>{{accroche_hook}}</p>
     <p>C'est l'étoile polaire de ce module : le SEO sert à rendre le Web plus
     <strong>{{facette_du_web}}</strong>. {{phrase_lien_etoile_polaire}}</p>
-    <p class="ai">Exemple de cours assisté par IA — généré puis adapté à ton niveau au fil de l'échange.</p>
   </div>
 
   <!-- 3. OBJECTIF observable : verbes d'action mesurables (eviter "comprendre"/"connaitre"). -->
@@ -194,7 +197,10 @@
     </tbody>
   </table>
 
-  <!-- 6. LE PRINCIPE (le pourquoi) -->
+  <!-- 6. LE PRINCIPE (le pourquoi)
+       Jargon : a la 1re apparition d'un terme technique, enrobe-le d'une infobulle glossaire —
+       <span class="term" title="definition courte tiree du glossaire">terme</span> — pour que
+       l'Apprenant n'ait pas a quitter la lecon. -->
   <h2>Le principe</h2>
   <p>{{explication_du_pourquoi}}</p>
 

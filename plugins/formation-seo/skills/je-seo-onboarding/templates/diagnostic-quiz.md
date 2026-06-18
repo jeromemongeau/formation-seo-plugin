@@ -6,10 +6,16 @@ Le quiz est **piloté par l'Apprenant**, pas par l'Agent : on lui montre les th�
 
 > Après le cold-start, on ne relance jamais le quiz complet : le **Mode A** fait un check ZPD **localisé** sur le nœud demandé.
 
+## Deux chemins d'entrée (proposés en premier)
+
+Avant tout, laisse l'Apprenant choisir son entrée — cf. SKILL.md, Flux §2 :
+- **Démarrage rapide** : on demande **seulement le token**, on applique les défauts (voix *Le Complice*, thème clair, niveau débutant) et on entre direct dans une première leçon. Pas de feuille, pas de quiz ; le profil se capte *just-in-time*. Ce protocole-ci ne s'applique alors **pas** au départ.
+- **Démarrage complet** : on capture le cadrage via la **feuille de décisions HTML** ([onboarding.html](onboarding.html), générée à la racine en ex. `./demarrage.html`, lien cliquable). L'Apprenant **coche et écrit** (prénom, voix, thème, niveau, objectif, terrain + accès, bagage, thèmes d'intérêt) puis colle ses réponses dans le chat. La feuille **remplace le « Cadrer » conversationnel** du déroulé ci-dessous (étape 1) ; l'Agent enchaîne ensuite, si l'Apprenant veut, l'auto-évaluation par thème (étapes 3-4).
+
 ## Posture
 - **Conversationnel et engageant** — l'Apprenant explore une carte, il ne subit pas un test.
 - **Auto-positionnement honnête** : c'est l'Apprenant qui s'évalue lui-même. L'Agent ne juge pas ici, il l'aide à se situer.
-- **L'auto-éval ne crée AUCUN learning-record.** « Acquis » reste réservé à une **preuve réelle** démontrée plus tard, quand l'Agent enseignera et fera pratiquer le nœud (cf. principe pédagogique 4 du SKILL). Un sujet auto-noté « à l'aise » est un **candidat à vérifier**, pas un acquis.
+- **L'auto-éval ne crée AUCUN learning-record.** « Acquis » reste la **décision de l'Apprenant**, prise plus tard quand il aura vu le nœud et dira l'avoir compris (cf. principe pédagogique 4 du SKILL). Un sujet auto-noté « à l'aise » est un **point de départ**, pas encore un acquis consigné.
 - **Tout part de l'étoile polaire** : « le SEO, c'est améliorer le Web ». Relie les thèmes à cette idée.
 
 ## Déroulé
@@ -27,8 +33,8 @@ Le quiz est **piloté par l'Apprenant**, pas par l'Agent : on lui montre les th�
    - **nouveau** — jamais vu / pas clair
    - **flou** — déjà entendu, mal maîtrisé
    - **à l'aise** — je saurais l'expliquer ou l'appliquer
-4. **Synthétiser en frontière de départ.** L'auto-éval ordonne les priorités : on commence là où **l'intérêt est haut et l'aisance basse ou floue**. Les « à l'aise » deviennent des candidats à vérifier plus tard, pas des acquis.
-5. **Initialiser `PROGRESS.md`** : profil adaptatif (objectif, terrain, bagage, voix) + thèmes d'intérêt + frontière de départ auto-identifiée. Noter explicitement : *aucun nœud n'est « acquis » à ce stade — l'auto-éval guide, la preuve confirme.*
+4. **Synthétiser en frontière de départ.** L'auto-éval ordonne les priorités : on commence là où **l'intérêt est haut et l'aisance basse ou floue**. Les « à l'aise » sont un point de départ, pas encore des acquis consignés — l'Apprenant les marquera acquis lui-même quand il le voudra.
+5. **Initialiser `PROGRESS.md`** : profil adaptatif (objectif, terrain, bagage, voix) + thèmes d'intérêt + frontière de départ auto-identifiée. Noter explicitement : *aucun nœud n'est « acquis » à ce stade — l'auto-éval guide ; c'est l'Apprenant qui marquera acquis, à son rythme, quand il dira avoir compris.*
 6. **Annoncer le premier nœud** proposé, relié à l'étoile polaire, et entrer en Mode B (ou répondre à une demande Mode A).
 
 ## Les 12 thèmes (étape 2)
@@ -66,6 +72,6 @@ Descriptifs tirés de [../references/map/index.md](../references/map/index.md). 
 > Garder les fichiers `map/` comme source : ils évoluent, le template ne fige pas leurs 3 sujets.
 
 ## Sortie attendue
-- **Aucun learning-record** créé à ce stade (l'auto-éval guide, elle ne prouve pas).
-- `PROGRESS.md` initialisé : profil adaptatif (**objectif + pourquoi**, **terrain réel + accès**, **bagage adjacent**, **voix préférée**) + thèmes d'intérêt + frontière de départ auto-identifiée (note *« à confirmer par preuve »*).
+- **Aucun learning-record** créé à ce stade (l'auto-éval guide le départ ; rien n'est encore marqué acquis).
+- `PROGRESS.md` initialisé : profil adaptatif (**objectif + pourquoi**, **terrain réel + accès**, **bagage adjacent**, **voix préférée**) + thèmes d'intérêt + frontière de départ auto-identifiée (note *« l'Apprenant marquera acquis à son rythme »*).
 - Un premier nœud proposé, relié à l'étoile polaire, entrée en Mode B.

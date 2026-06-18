@@ -1,75 +1,75 @@
-# Archipel — index des Sujets exportés
+# Menu des Sujets de la base de connaissance
 
-> Généré — ne pas éditer à la main. Graphe complet : [graph.json](graph.json) · requêtes : `python scripts/kb_query.py`
+> Orientation locale (titres seulement). Le **contenu** de chaque Sujet est servi par le serveur MCP **kb** : appelle l outil kb_sujet avec l id ci-dessous (ex. kb_sujet sj:eeat). Voir SKILL.md, section Interroger la base.
 
-- [Adhésion SEO (buy-in)](sj-adhesion-seo.md) — 47 nœuds
-- [AI Overviews Google](sj-ai-overviews.md) — 15 nœuds
-- [Analyse concurrentielle](sj-analyse-concurrentielle.md) — 1 nœuds
-- [Analyse de backlinks](sj-analyse-de-backlinks.md) — 29 nœuds
-- [Analyse de logs](sj-analyse-de-logs.md) — 7 nœuds
-- [Architecture de site](sj-architecture-de-site.md) — 11 nœuds
-- [Audit SEO](sj-audit-seo.md) — 31 nœuds
-- [Automatisation SEO](sj-automatisation-seo.md) — 11 nœuds
-- [Autorité topique](sj-autorite-topique.md) — 4 nœuds
-- [Cannibalisation de mots-clés](sj-cannibalisation.md) — 28 nœuds
-- [Cas d'usage de l'IA en SEO](sj-cas-usage-claude-code-seo.md) — 17 nœuds
-- [Communication SEO](sj-communication-seo.md) — 55 nœuds
-- [Contenu dupliqué](sj-contenu-duplique.md) — 42 nœuds
-- [Contexte et prompts](sj-contexte-et-prompts.md) — 37 nœuds
-- [Core updates Google](sj-core-updates.md) — 47 nœuds
-- [Crawl budget](sj-crawl-budget.md) — 28 nœuds
-- [Data storytelling](sj-data-storytelling.md) — 29 nœuds
-- [Découverte de mots-clés via Search Console](sj-decouverte-mots-cles-gsc.md) — 1 nœuds
-- [Désaveu de liens](sj-desaveu-de-liens.md) — 8 nœuds
-- [Diagnostic de chute de classement](sj-diagnostic-de-chute.md) — 32 nœuds
-- [Données structurées](sj-donnees-structurees.md) — 46 nœuds
-- [EEAT](sj-eeat.md) — 63 nœuds
-- [Élagage de contenu (pruning)](sj-elagage-de-contenu.md) — 4 nœuds
-- [Featured snippets & passages-réponses](sj-featured-snippets.md) — 10 nœuds
-- [Fonctionnalités SERP](sj-fonctionnalites-serp.md) — 3 nœuds
-- [Fonctionnement de la recherche](sj-fonctionnement-de-la-recherche.md) — 20 nœuds
-- [Gestion de processus SEO](sj-gestion-de-processus-seo.md) — 13 nœuds
-- [IA générative pour le SEO](sj-ia-generative-pour-seo.md) — 21 nœuds
-- [Indexation](sj-indexation.md) — 38 nœuds
-- [Information gain](sj-information-gain.md) — 49 nœuds
-- [Intention de recherche](sj-intention-de-recherche.md) — 18 nœuds
-- [Keyword mapping](sj-keyword-mapping.md) — 25 nœuds
-- [Liens internes](sj-liens-internes.md) — 41 nœuds
-- [Machine learning pour le SEO](sj-machine-learning-pour-seo.md) — 20 nœuds
-- [Mesure SEO](sj-mesure-seo.md) — 70 nœuds
-- [Mesure de la visibilité IA](sj-mesure-visibilite-ia.md) — 52 nœuds
-- [Migrations web](sj-migrations-web.md) — 30 nœuds
-- [Mythes SEO](sj-mythes-seo.md) — 16 nœuds
-- [Netlinking (link building)](sj-netlinking.md) — 71 nœuds
-- [Objectifs SEO](sj-objectifs-seo.md) — 20 nœuds
-- [Optimisation de contenu pour la recherche IA](sj-optimisation-contenu-ia.md) — 69 nœuds
-- [Optimisation des images](sj-optimisation-images.md) — 4 nœuds
-- [Optimisation on-page](sj-optimisation-on-page.md) — 31 nœuds
-- [Optimisation technique pour la recherche IA](sj-optimisation-technique-ia.md) — 13 nœuds
-- [Outillage agentique pour le SEO](sj-outillage-agentique-seo.md) — 54 nœuds
-- [Outreach](sj-outreach.md) — 14 nœuds
-- [Pages orphelines](sj-pages-orphelines.md) — 1 nœuds
-- [Pagination](sj-pagination.md) — 2 nœuds
-- [Pénalités Google](sj-penalites-google.md) — 35 nœuds
-- [Python pour le SEO](sj-python-pour-seo.md) — 10 nœuds
-- [Recherche de mots-clés](sj-recherche-de-mots-cles.md) — 27 nœuds
-- [Recherche IA (paysage & fondements)](sj-recherche-ia.md) — 66 nœuds
-- [RegEx pour le SEO](sj-regex-pour-seo.md) — 26 nœuds
-- [Relations publiques numériques (digital PR)](sj-relations-publiques-numeriques.md) — 43 nœuds
-- [Reporting SEO](sj-reporting-seo.md) — 20 nœuds
-- [Robots.txt](sj-robots-txt.md) — 21 nœuds
-- [ROI du SEO](sj-roi-seo.md) — 9 nœuds
-- [SEO e-commerce](sj-seo-ecommerce.md) — 30 nœuds
-- [SEO international](sj-seo-international.md) — 38 nœuds
-- [SEO JavaScript](sj-seo-javascript.md) — 2 nœuds
-- [SEO local](sj-seo-local.md) — 38 nœuds
-- [SEO mobile](sj-seo-mobile.md) — 2 nœuds
-- [SEO technique](sj-seo-technique.md) — 56 nœuds
-- [Sitemaps XML](sj-sitemaps-xml.md) — 23 nœuds
-- [Stratégie SEO](sj-strategie-seo.md) — 19 nœuds
-- [Tests SEO](sj-tests-seo.md) — 61 nœuds
-- [Topic clusters](sj-topic-clusters.md) — 15 nœuds
-- [Travail avec des agents IA](sj-travail-avec-agents-ia.md) — 23 nœuds
-- [Vérification des sorties IA](sj-verification-des-sorties-ia.md) — 41 nœuds
-- [Vitesse web & Core Web Vitals](sj-vitesse-web.md) — 52 nœuds
-- [YMYL (Your Money or Your Life)](sj-ymyl.md) — 9 nœuds
+- Adhésion SEO (buy-in) — `sj:adhesion-seo`
+- AI Overviews Google — `sj:ai-overviews`
+- Analyse concurrentielle — `sj:analyse-concurrentielle`
+- Analyse de backlinks — `sj:analyse-de-backlinks`
+- Analyse de logs — `sj:analyse-de-logs`
+- Architecture de site — `sj:architecture-de-site`
+- Audit SEO — `sj:audit-seo`
+- Automatisation SEO — `sj:automatisation-seo`
+- Autorité topique — `sj:autorite-topique`
+- Cannibalisation de mots-clés — `sj:cannibalisation`
+- Cas d'usage de l'IA en SEO — `sj:cas-usage-claude-code-seo`
+- Communication SEO — `sj:communication-seo`
+- Contenu dupliqué — `sj:contenu-duplique`
+- Contexte et prompts — `sj:contexte-et-prompts`
+- Core updates Google — `sj:core-updates`
+- Crawl budget — `sj:crawl-budget`
+- Data storytelling — `sj:data-storytelling`
+- Découverte de mots-clés via Search Console — `sj:decouverte-mots-cles-gsc`
+- Désaveu de liens — `sj:desaveu-de-liens`
+- Diagnostic de chute de classement — `sj:diagnostic-de-chute`
+- Données structurées — `sj:donnees-structurees`
+- EEAT — `sj:eeat`
+- Élagage de contenu (pruning) — `sj:elagage-de-contenu`
+- Featured snippets & passages-réponses — `sj:featured-snippets`
+- Fonctionnalités SERP — `sj:fonctionnalites-serp`
+- Fonctionnement de la recherche — `sj:fonctionnement-de-la-recherche`
+- Gestion de processus SEO — `sj:gestion-de-processus-seo`
+- IA générative pour le SEO — `sj:ia-generative-pour-seo`
+- Indexation — `sj:indexation`
+- Information gain — `sj:information-gain`
+- Intention de recherche — `sj:intention-de-recherche`
+- Keyword mapping — `sj:keyword-mapping`
+- Liens internes — `sj:liens-internes`
+- Machine learning pour le SEO — `sj:machine-learning-pour-seo`
+- Mesure SEO — `sj:mesure-seo`
+- Mesure de la visibilité IA — `sj:mesure-visibilite-ia`
+- Migrations web — `sj:migrations-web`
+- Mythes SEO — `sj:mythes-seo`
+- Netlinking (link building) — `sj:netlinking`
+- Objectifs SEO — `sj:objectifs-seo`
+- Optimisation de contenu pour la recherche IA — `sj:optimisation-contenu-ia`
+- Optimisation des images — `sj:optimisation-images`
+- Optimisation on-page — `sj:optimisation-on-page`
+- Optimisation technique pour la recherche IA — `sj:optimisation-technique-ia`
+- Outillage agentique pour le SEO — `sj:outillage-agentique-seo`
+- Outreach — `sj:outreach`
+- Pages orphelines — `sj:pages-orphelines`
+- Pagination — `sj:pagination`
+- Pénalités Google — `sj:penalites-google`
+- Python pour le SEO — `sj:python-pour-seo`
+- Recherche de mots-clés — `sj:recherche-de-mots-cles`
+- Recherche IA (paysage & fondements) — `sj:recherche-ia`
+- RegEx pour le SEO — `sj:regex-pour-seo`
+- Relations publiques numériques (digital PR) — `sj:relations-publiques-numeriques`
+- Reporting SEO — `sj:reporting-seo`
+- Robots.txt — `sj:robots-txt`
+- ROI du SEO — `sj:roi-seo`
+- SEO e-commerce — `sj:seo-ecommerce`
+- SEO international — `sj:seo-international`
+- SEO JavaScript — `sj:seo-javascript`
+- SEO local — `sj:seo-local`
+- SEO mobile — `sj:seo-mobile`
+- SEO technique — `sj:seo-technique`
+- Sitemaps XML — `sj:sitemaps-xml`
+- Stratégie SEO — `sj:strategie-seo`
+- Tests SEO — `sj:tests-seo`
+- Topic clusters — `sj:topic-clusters`
+- Travail avec des agents IA — `sj:travail-avec-agents-ia`
+- Vérification des sorties IA — `sj:verification-des-sorties-ia`
+- Vitesse web & Core Web Vitals — `sj:vitesse-web`
+- YMYL (Your Money or Your Life) — `sj:ymyl`
