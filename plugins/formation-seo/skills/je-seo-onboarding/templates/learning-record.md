@@ -12,7 +12,7 @@ date: <AAAA-MM-JJ>
 ## Ce qu'on a vu
 <Le nœud enseigné en une ou deux phrases, et — s'il a pratiqué — ce que l'Apprenant a fait (scénario, mini-tâche, lecture de rapport). La pratique est facultative ; noter simplement ce qui s'est passé, sans le juger.>
 
-## Lien à l'étoile polaire
+## Lien au fil conducteur
 <Comment ce nœud se rattache à « améliorer le Web » / à la Facette concernée — l'ancrage donné pendant la leçon.>
 
 ## Connexions abordées

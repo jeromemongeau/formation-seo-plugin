@@ -4,17 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- GABARIT DE LECON v2 — l'unite d'enseignement primaire : un artefact durable par noeud enseigne.
-       Remplacer chaque {{placeholder}}. Une lecon = UN noeud, relie a l'etoile polaire.
+       Remplacer chaque {{placeholder}}. Une lecon = UN noeud, relie au fil conducteur.
        Enregistrer sous ./lessons/<apprenant>/0001-slug.html (numero incremente).
        Garder les citations web ouvert. L'Agent renvoie vers ce fichier par un lien markdown
        cliquable (jamais une commande de terminal) ; double-clic depuis l'explorateur pour le rendu navigateur.
 
        ORDRE DES BLOCS (issu des retours pedagogiques, ne pas reordonner sans raison) :
          1. Header           5. La carte du territoire (en relation, REMONTEE)
-         2. Etoile polaire = HOOK concret        6. Le principe + Ce que disent les sources
+         2. Fil conducteur = HOOK concret        6. Le principe + Ce que disent les sources
          3. Objectif observable                  7. A toi de jouer (<= 15 min)
          4. Notions prealables                   8. Wrap-up (synthese en miroir de l'objectif)
-                                                 9. Pour aller plus loin + Une question + footer
+                                                 9. Références + Une question + footer
 
        THEME : data-theme vaut "light", "dark" ou "auto". {{theme}} = la preference de l'apprenant
        (cf. ./settings/<apprenant>.json). Le lecteur peut basculer via le bouton (memorise en local). -->
@@ -65,7 +65,7 @@
     .meta{font-size:.85rem; color:var(--jade); margin:0}
     .hero{display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin:6px 0 0}
     .hero svg{flex:0 0 auto}
-    /* 2. Etoile polaire = hook concret */
+    /* 2. Fil conducteur = hook concret */
     .star{background:var(--soft); border-left:4px solid var(--amber);
       padding:16px 20px; border-radius:0 8px 8px 0; margin:24px 0}
     .star p{margin:.4em 0}
@@ -120,6 +120,7 @@
     .ask{background:var(--ask-bg); border:1px solid var(--ask-line); border-radius:8px; padding:14px 18px; margin-top:28px}
     .ask strong{color:var(--heading)}
     .cite a{color:var(--heading)}
+    .cite .ref-note{color:var(--jade); font-size:.92em; font-style:italic}
     footer{margin-top:42px; border-top:1px solid var(--line); padding-top:18px; font-size:.88rem; color:var(--jade)}
     code{background:rgba(0,90,91,.10); padding:.1em .4em; border-radius:4px; font-size:.92em; color:var(--heading)}
     /* Bouton de bascule de theme (pas d'emoji — libelle texte) */
@@ -156,10 +157,10 @@
     </div>
   </header>
 
-  <!-- 2. ETOILE POLAIRE en accroche concrete : un mini-scenario reel + la facette du Web amelioree. -->
+  <!-- 2. FIL CONDUCTEUR en accroche concrete : un mini-scenario reel + la facette du Web amelioree. -->
   <div class="star">
     <p>{{accroche_hook}}</p>
-    <p>C'est l'étoile polaire de ce module : le SEO sert à rendre le Web plus
+    <p>C'est le fil conducteur de ce module : le SEO sert à rendre le Web plus
     <strong>{{facette_du_web}}</strong>. {{phrase_lien_etoile_polaire}}</p>
   </div>
 
@@ -242,11 +243,15 @@
     </ul>
   </div>
 
-  <!-- 9. POUR ALLER PLUS LOIN + invite + footer -->
-  <h2>Pour aller plus loin</h2>
+  <!-- 9. REFERENCES + invite + footer
+       Les articles les plus MOBILISES par la lecon : ceux d'ou viennent plusieurs citations
+       (blocs « Ce que disent les sources ») ou qui portent une phrase-cle marquante. Web ouvert,
+       liens cliquables. Ajoute ou retire des <li> selon les sources reellement citees ; la note
+       en italique (optionnelle) rappelle la phrase importante ou ce que la source apporte. -->
+  <h2>Références</h2>
   <ul class="cite">
-    <li><a href="{{lien_source_1}}">{{titre_source_1}}</a></li>
-    <li><a href="{{lien_source_2}}">{{titre_source_2}}</a></li>
+    <li><a href="{{lien_source_1}}">{{titre_source_1}}</a> <em class="ref-note">— {{note_source_1}}</em></li>
+    <li><a href="{{lien_source_2}}">{{titre_source_2}}</a> <em class="ref-note">— {{note_source_2}}</em></li>
   </ul>
 
   <div class="ask">

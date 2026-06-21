@@ -13,7 +13,7 @@ Comment fonctionne la recherche, et les trois piliers qui structurent tout le re
 
 ### Principe : La recherche sert une intention humaine
 - **améliore** : Utilité
-- **pourquoi** : un moteur essaie de servir le besoin derrière une requête. Le SEO qui « améliore le Web » aligne la page sur ce besoin réel, pas sur un mot-clé isolé. C'est le fondement de l'étoile polaire.
+- **pourquoi** : un moteur essaie de servir le besoin derrière une requête. Le SEO qui « améliore le Web » aligne la page sur ce besoin réel, pas sur un mot-clé isolé. C'est le fondement du fil conducteur.
 - **note** : topics/recherche-sert-intention.md
 - **ressource** : https://developers.google.com/search/docs/fundamentals/creating-helpful-content
 

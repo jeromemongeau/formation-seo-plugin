@@ -33,7 +33,7 @@ Les **attributs** (pas des classes) : `Critère` (de réussite), `Ressource`. (`
 | `requiert` | Tâche → Tâche/Principe | prérequis à maîtriser avant |
 | `amplifie` | Principe → Principe | synergie (≠ dépendance) |
 | `prévient` | Tâche → Risque | la Tâche évite un problème (nœud `:Risque`) |
-| `améliore` | Principe → Facette-du-Web | **étoile polaire** — ≥1 par Principe |
+| `améliore` | Principe → Facette-du-Web | **fil conducteur** — ≥1 par Principe |
 | `utilise` | Tâche → Outil/Méthode | mobilise un instrument/technique (nœud `:Outillage`, **partagé** avec la base) |
 | `produit` | Tâche → Livrable | sortie concrète (nœud `:Livrable`) |
 
@@ -44,7 +44,7 @@ Les **attributs** (pas des classes) : `Critère` (de réussite), `Ressource`. (`
 
 ## Facettes-du-Web (cibles de `améliore`)
 
-Vocabulaire fermé pour l'étoile polaire — cinq nœuds `:Facette` (préfixe `fa:`) :
+Vocabulaire fermé pour le fil conducteur — cinq nœuds `:Facette` (préfixe `fa:`) :
 - **Utilité** (`fa:utilite`) — la page répond mieux au besoin réel de l'utilisateur.
 - **Vitesse** (`fa:vitesse`) — l'expérience est plus rapide.
 - **Fiabilité** (`fa:fiabilite`) — l'information est exacte, à jour, digne de confiance (EEAT).

@@ -18,7 +18,7 @@ Rôles et ontologie de compétences. Schéma formel des classes/relations : [ont
 - **Domaine** — aire thématique regroupant des Principes et des Tâches.
 - **Principe** — un concept à comprendre (le *pourquoi*) ; porte toujours ≥1 relation `améliore`.
 - **Tâche** — une action exécutable produisant un Livrable (le *quoi / comment*).
-- **Facette-du-Web** — dimension par laquelle le Web s'améliore (utilité, vitesse, fiabilité, accessibilité, découvrabilité) — la cible de l'étoile polaire.
+- **Facette-du-Web** — dimension par laquelle le Web s'améliore (utilité, vitesse, fiabilité, accessibilité, découvrabilité) — la cible du fil conducteur.
 - **Nœud acquis** — un Principe/Tâche que **l'Apprenant a déclaré avoir compris** (à son rythme, sans examen ni preuve exigée) ; un learning-record le consigne.
 - **Frontière ZPD** — les nœuds non-acquis dont tous les prérequis `requiert` sont déjà acquis : ce que l'Agent peut **suggérer** d'enseigner ensuite.
 

@@ -1,7 +1,8 @@
 {
   "name": "jm-seo",
   "owner": {
-    "name": "Jérôme Mongeau"
+    "name": "Jérôme Mongeau",
+    "email": "jerome.mongeau@gmail.com"
   },
   "metadata": {
     "description": "Catalogue de plugins SEO de Jérôme Mongeau (formation, outillage)."

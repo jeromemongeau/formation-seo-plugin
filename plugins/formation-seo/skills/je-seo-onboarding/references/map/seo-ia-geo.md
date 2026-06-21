@@ -1,6 +1,6 @@
 # Domaine 8 — SEO pour l'IA (GEO / AEO / LLMO)
 
-Être trouvé, compris et **cité** par les moteurs génératifs et les réponses IA (AI Overviews, ChatGPT, Perplexity). Une extension de l'étoile polaire : améliorer le Web pour un nouveau type de lecteur — la machine qui résume.
+Être trouvé, compris et **cité** par les moteurs génératifs et les réponses IA (AI Overviews, ChatGPT, Perplexity). Une extension du fil conducteur : améliorer le Web pour un nouveau type de lecteur — la machine qui résume.
 
 ## Principes
 
@@ -24,6 +24,20 @@
 - **pourquoi** : les systèmes IA privilégient des sources fiables pour limiter leurs propres erreurs. EEAT, exactitude et sources nommées comptent encore plus quand une machine décide qui citer. Le fond ne change pas : on bâtit un Web digne de confiance.
 - **note** : topics/confiance-socle-ia.md
 - **ressource** : https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+
+### Principe : Gérer les crawlers et l'opt-out IA
+- **améliore** : Fiabilité, Découvrabilité
+- **amplifie** : [[etre-citable]]
+- **pourquoi** : robots.txt, Google-Extended, les bots d'OpenAI / Anthropic / Perplexity et les contrôles de snippet (nosnippet, data-nosnippet, max-snippet) décident si un contenu nourrit l'entraînement, est récupéré en direct, ou cité. Choisir, c'est arbitrer entre protéger son contenu et rester citable — un opt-out d'entraînement n'est pas un opt-out de recherche, et chaque contrôle a un coût distinct sur le trafic.
+- **note** : topics/gerer-crawlers-opt-out-ia.md
+- **ressource** : https://developers.google.com/search/docs/appearance/ai-features
+
+### Principe : Mesurer présence et citation dans l'IA
+- **améliore** : Fiabilité
+- **amplifie** : [[etre-citable]]
+- **pourquoi** : dans un moteur génératif, la visibilité n'est pas un rang linéaire mais une chaîne — être récupéré, puis cité, puis générer du trafic. On mesure la citation et la part de voix (share of voice) avec des métriques d'impression propres aux moteurs IA, pas seulement la position. Ce qui n'est pas mesuré ne s'améliore pas.
+- **note** : topics/mesurer-presence-citation-ia.md
+- **ressource** : https://arxiv.org/abs/2311.09735
 
 ## Tâches
 

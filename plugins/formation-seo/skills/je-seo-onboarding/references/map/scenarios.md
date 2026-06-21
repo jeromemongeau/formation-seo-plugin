@@ -21,7 +21,7 @@ Les moments où le SEO peut tout gagner ou tout casser : migrations, chutes de t
 ### Principe : Les updates récompensent la qualité durable
 - **améliore** : Utilité, Fiabilité
 - **amplifie** : [[information-gain]]
-- **pourquoi** : les core updates réévaluent la qualité globale. Chercher des « trucs » pour récupérer rate la cause ; investir dans une utilité et une fiabilité réelles est la stratégie qui résiste dans le temps. C'est l'étoile polaire à l'échelle d'un site.
+- **pourquoi** : les core updates réévaluent la qualité globale. Chercher des « trucs » pour récupérer rate la cause ; investir dans une utilité et une fiabilité réelles est la stratégie qui résiste dans le temps. C'est le fil conducteur à l'échelle d'un site.
 - **note** : topics/core-updates.md
 - **ressource** : https://developers.google.com/search/updates/ranking
 

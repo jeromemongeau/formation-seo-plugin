@@ -16,7 +16,7 @@ Avant tout, laisse l'Apprenant choisir son entrée — cf. SKILL.md, Flux §2 :
 - **Conversationnel et engageant** — l'Apprenant explore une carte, il ne subit pas un test.
 - **Auto-positionnement honnête** : c'est l'Apprenant qui s'évalue lui-même. L'Agent ne juge pas ici, il l'aide à se situer.
 - **L'auto-éval ne crée AUCUN learning-record.** « Acquis » reste la **décision de l'Apprenant**, prise plus tard quand il aura vu le nœud et dira l'avoir compris (cf. principe pédagogique 4 du SKILL). Un sujet auto-noté « à l'aise » est un **point de départ**, pas encore un acquis consigné.
-- **Tout part de l'étoile polaire** : « le SEO, c'est améliorer le Web ». Relie les thèmes à cette idée.
+- **Tout part du fil conducteur** : « le SEO, c'est améliorer le Web ». Relie les thèmes à cette idée.
 
 ## Déroulé
 
@@ -35,7 +35,7 @@ Avant tout, laisse l'Apprenant choisir son entrée — cf. SKILL.md, Flux §2 :
    - **à l'aise** — je saurais l'expliquer ou l'appliquer
 4. **Synthétiser en frontière de départ.** L'auto-éval ordonne les priorités : on commence là où **l'intérêt est haut et l'aisance basse ou floue**. Les « à l'aise » sont un point de départ, pas encore des acquis consignés — l'Apprenant les marquera acquis lui-même quand il le voudra.
 5. **Initialiser `PROGRESS.md`** : profil adaptatif (objectif, terrain, bagage, voix) + thèmes d'intérêt + frontière de départ auto-identifiée. Noter explicitement : *aucun nœud n'est « acquis » à ce stade — l'auto-éval guide ; c'est l'Apprenant qui marquera acquis, à son rythme, quand il dira avoir compris.*
-6. **Annoncer le premier nœud** proposé, relié à l'étoile polaire, et entrer en Mode B (ou répondre à une demande Mode A).
+6. **Annoncer le premier nœud** proposé, relié au fil conducteur, et entrer en Mode B (ou répondre à une demande Mode A).
 
 ## Les 12 thèmes (étape 2)
 
@@ -74,4 +74,4 @@ Descriptifs tirés de [../references/map/index.md](../references/map/index.md). 
 ## Sortie attendue
 - **Aucun learning-record** créé à ce stade (l'auto-éval guide le départ ; rien n'est encore marqué acquis).
 - `PROGRESS.md` initialisé : profil adaptatif (**objectif + pourquoi**, **terrain réel + accès**, **bagage adjacent**, **voix préférée**) + thèmes d'intérêt + frontière de départ auto-identifiée (note *« l'Apprenant marquera acquis à son rythme »*).
-- Un premier nœud proposé, relié à l'étoile polaire, entrée en Mode B.
+- Un premier nœud proposé, relié au fil conducteur, entrée en Mode B.
